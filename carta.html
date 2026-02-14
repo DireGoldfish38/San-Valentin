@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>💌 Tu Carta Especial</title>
 
 <style>
@@ -20,8 +20,9 @@ body{
 /* ENVOLTORIO DE LA CARTA */
 #carta {
     position: relative;
-    width: 280px;
-    height: 180px;
+    width: 80vw;
+    max-width: 320px;
+    aspect-ratio: 4/3;
     cursor: pointer;
     display: flex;
     justify-content: center;
@@ -31,21 +32,22 @@ body{
 
 /* EMOJI DE SOBRE */
 #emoji {
-    font-size: 200px; /* agrandado para cubrir el rectángulo */
+    font-size: 15vw;   /* tamaño responsivo */
+    max-font-size: 200px;
     position: absolute;
     z-index: 2;
     transition: all 1s ease;
 }
 
-/* NOTA ROMÁNTICA (invisible al inicio) */
+/* NOTA ROMÁNTICA */
 #nota {
     position: absolute;
-    top: 20px;
-    left: 20px;
-    width: 240px;
-    height: 140px;
+    top: 5%;
+    left: 5%;
+    width: 90%;
+    height: 90%;
     background: linear-gradient(135deg, #ffe6f0, #fff0f5);
-    border-radius: 8px;
+    border-radius: 12px;
     padding: 15px;
     box-sizing: border-box;
     text-align: center;
@@ -56,20 +58,20 @@ body{
 }
 
 #nota h1{
-    font-size: 22px;
+    font-size: 22px;   /* tamaño fijo, legible en móviles */
     margin-bottom: 10px;
     color: #ff1493;
 }
 
 #nota p{
-    font-size: 16px;
+    font-size: 16px;  /* tamaño fijo */
     line-height: 1.4;
     color: #ff69b4;
 }
 
 /* ESTADO ABIERTO */
 #carta.open #emoji {
-    transform: translateY(-100px) scale(0.6);
+    transform: translateY(-50%) scale(0.5);
     opacity: 0.7;
 }
 
@@ -81,8 +83,8 @@ body{
 /* BOTÓN DE CERRAR */
 #cerrar {
     position: absolute;
-    top: 10px;
-    right: 10px;
+    top: 5%;
+    right: 5%;
     background: #ff69b4;
     color: white;
     border: none;
@@ -90,7 +92,7 @@ body{
     border-radius: 8px;
     cursor: pointer;
     font-size: 16px;
-    box-shadow: 0 0 15px rgba(255,105,180,0.7);
+    box-shadow: 0 0 10px rgba(255,105,180,0.7);
     display: none;
     z-index: 3;
 }
@@ -102,33 +104,13 @@ body{
 #cerrar:hover{
     background: #ff1493;
 }
-
-/* BOTÓN DE MÚSICA */
-#playPause {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    padding: 10px 15px;
-    background: #ff69b4;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 16px;
-    box-shadow: 0 0 15px rgba(255,105,180,0.7);
-}
-
-#playPause:hover {
-    background: #ff1493;
-}
 </style>
 </head>
 <body>
 
 <!-- Música de fondo -->
-<audio id="bgMusic" loop>
+<audio id="bgMusic" autoplay loop>
     <source src="romantic.mp3" type="audio/mpeg">
-    Tu navegador no soporta audio.
 </audio>
 
 <!-- CARTA -->
@@ -139,45 +121,30 @@ body{
         <h1>💖 Para Ti Damariz</h1>
         <p>Mi corazón late por ti cada día 🌸<br>
         Eres mi alegría, mi luz y mi estrella favorita ✨<br>
-        Siempre pienso en ti y en lo especial que eres para mi. 💌</p>
+        Siempre pienso en ti y en lo especial que eres para mí. 💌</p>
     </div>
 </div>
-
-<!-- BOTÓN DE MÚSICA -->
-<button id="playPause">🎵 Música</button>
 
 <script>
 const carta = document.getElementById("carta");
 const cerrar = document.getElementById("cerrar");
 const music = document.getElementById("bgMusic");
-const playPause = document.getElementById("playPause");
 
-// Click o touch abre la carta
-carta.addEventListener("click", ()=>{
-    carta.classList.add("open");
-});
+// Abrir carta con click o touch
+carta.addEventListener("click", ()=>{ carta.classList.add("open"); });
+carta.addEventListener("touchstart", ()=>{ carta.classList.add("open"); });
 
 // Botón para cerrar la carta
 cerrar.addEventListener("click", (e)=>{
-    e.stopPropagation(); // evitar reabrir
+    e.stopPropagation();
     carta.classList.remove("open");
 });
 
-// Control de música
+// Música automática
 music.volume = 0.3;
-
-// Primer click reproduce música (para móviles)
-document.body.addEventListener("click", function playMusic() {
-    music.play();
-    document.body.removeEventListener("click", playMusic);
-});
-
-// Botón para pausar/reproducir música
-playPause.addEventListener("click", ()=>{
-    if(music.paused) music.play();
-    else music.pause();
+music.play().catch(()=>{ 
+    console.log("Se requiere interacción del usuario para reproducir música en móviles.");
 });
 </script>
-
 </body>
 </html>
