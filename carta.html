@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💌 Tu Carta Especial</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background: linear-gradient(135deg, #ffb6c1, #ffdee9, #fff0f5);
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ENVOLTORIO DE LA CARTA */
+#carta {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 1s ease;
+}
+
+/* EMOJI DE SOBRE */
+#emoji {
+    font-size: 200px; /* agrandado para cubrir el rectángulo */
+    position: absolute;
+    z-index: 2;
+    transition: all 1s ease;
+}
+
+/* NOTA ROMÁNTICA (invisible al inicio) */
+#nota {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 240px;
+    height: 140px;
+    background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+    border-radius: 8px;
+    padding: 15px;
+    box-sizing: border-box;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+    z-index: 1;
+}
+
+#nota h1{
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #ff1493;
+}
+
+#nota p{
+    font-size: 16px;
+    line-height: 1.4;
+    color: #ff69b4;
+}
+
+/* ESTADO ABIERTO */
+#carta.open #emoji {
+    transform: translateY(-100px) scale(0.6);
+    opacity: 0.7;
+}
+
+#carta.open #nota {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* BOTÓN DE CERRAR */
+#cerrar {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #ff69b4;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 0 15px rgba(255,105,180,0.7);
+    display: none;
+    z-index: 3;
+}
+
+#carta.open #cerrar {
+    display: block;
+}
+
+#cerrar:hover{
+    background: #ff1493;
+}
+
+/* BOTÓN DE MÚSICA */
+#playPause {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    background: #ff69b4;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 0 15px rgba(255,105,180,0.7);
+}
+
+#playPause:hover {
+    background: #ff1493;
+}
+</style>
+</head>
+<body>
+
+<!-- Música de fondo -->
+<audio id="bgMusic" loop>
+    <source src="romantic.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+</audio>
+
+<!-- CARTA -->
+<div id="carta">
+    <div id="emoji">💌</div>
+    <button id="cerrar">✖</button>
+    <div id="nota">
+        <h1>💖 Para Ti Damariz</h1>
+        <p>Mi corazón late por ti cada día 🌸<br>
+        Eres mi alegría, mi luz y mi estrella favorita ✨<br>
+        Siempre pienso en ti y en lo especial que eres para mi. 💌</p>
+    </div>
+</div>
+
+<!-- BOTÓN DE MÚSICA -->
+<button id="playPause">🎵 Música</button>
+
+<script>
+const carta = document.getElementById("carta");
+const cerrar = document.getElementById("cerrar");
+const music = document.getElementById("bgMusic");
+const playPause = document.getElementById("playPause");
+
+// Click o touch abre la carta
+carta.addEventListener("click", ()=>{
+    carta.classList.add("open");
+});
+
+// Botón para cerrar la carta
+cerrar.addEventListener("click", (e)=>{
+    e.stopPropagation(); // evitar reabrir
+    carta.classList.remove("open");
+});
+
+// Control de música
+music.volume = 0.3;
+
+// Primer click reproduce música (para móviles)
+document.body.addEventListener("click", function playMusic() {
+    music.play();
+    document.body.removeEventListener("click", playMusic);
+});
+
+// Botón para pausar/reproducir música
+playPause.addEventListener("click", ()=>{
+    if(music.paused) music.play();
+    else music.pause();
+});
+</script>
+
+</body>
+</html>
